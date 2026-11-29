@@ -2,10 +2,7 @@ package simulacao;
 
 import java.math.BigDecimal;
 
-/**
- * Resultado financeiro de um mes da simulacao, do ponto de vista do banco.
- * Imutavel: depois de criado, entra no historico e nao muda mais.
- */
+
 public class ResultadoMensal {
     private final int mes;
     private final BigDecimal totalGanho;

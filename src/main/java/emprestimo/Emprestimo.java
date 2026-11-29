@@ -81,7 +81,7 @@ public class Emprestimo implements ProcessavelMensalmente {
         return inadimplente;
     }
 
-    /** Valor da proxima parcela. A ultima absorve a sobra do arredondamento. */
+
     public BigDecimal getValorParcela() {
         return getAmortizacaoDaParcela().add(juros);
     }
@@ -91,7 +91,6 @@ public class Emprestimo implements ProcessavelMensalmente {
         return ultimaParcela ? getValorRestante() : amortizacao;
     }
 
-    /** Parte do valor emprestado que ainda nao voltou para o banco. */
     public BigDecimal getValorRestante() {
         if (estaQuitado()) {
             return BigDecimal.ZERO;

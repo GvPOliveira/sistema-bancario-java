@@ -47,7 +47,7 @@ public class Agencia {
         return contas.stream().filter(c -> c.getTitular() == cliente).toList();
     }
 
-    // Numero unico entre agencias: agencia + sequencia (ex.: agencia 1, 1a conta = 10001)
+
     private int proximoNumero() {
         sequencia++;
         return numero * 10000 + sequencia;
