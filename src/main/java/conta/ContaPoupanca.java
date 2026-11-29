@@ -6,14 +6,12 @@ import java.math.RoundingMode;
 import cliente.Cliente;
 
 public class ContaPoupanca extends Conta {
-    /** Rendimento de 0,5% ao mes. */
     public static final BigDecimal TAXA_RENDIMENTO_MENSAL = new BigDecimal("0.005");
 
     public ContaPoupanca(int numero, Cliente titular) {
         super(numero, titular);
     }
 
-    /** Credita o rendimento ao cliente e devolve o valor negativo (o banco pagou). */
     @Override
     public BigDecimal processarMes() {
         if (getSaldo().signum() <= 0) {

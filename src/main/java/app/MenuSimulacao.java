@@ -24,7 +24,6 @@ public class MenuSimulacao {
     public MenuSimulacao(Scanner scanner, Banco banco) {
         this.scanner = scanner;
         this.banco = banco;
-        // O mesmo simulador vive o programa todo, entao o historico acumula entre as rodadas
         this.simulador = new Simulador(this::listarProcessaveis, banco, CLIENTES_NOVOS_POR_MES);
     }
 
@@ -105,8 +104,7 @@ public class MenuSimulacao {
         return String.format(PT_BR, "R$ %,.2f", valor);
     }
 
-    // Junta as contas de todas as agencias e os emprestimos. Quando o Banco ganhar
-    // um metodo proprio para isso, basta trocar this::listarProcessaveis por ele.
+
     private List<ProcessavelMensalmente> listarProcessaveis() {
         List<ProcessavelMensalmente> itens = new ArrayList<>();
         for (Agencia agencia : banco.getAgencias()) {

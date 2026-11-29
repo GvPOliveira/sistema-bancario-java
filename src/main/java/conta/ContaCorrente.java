@@ -27,7 +27,6 @@ public class ContaCorrente extends Conta {
         return getSaldo().add(limiteChequeEspecial);
     }
 
-    /** Cobra a tarifa mensal e devolve o valor como ganho do banco. So cobra se o saldo disponivel cobrir; senao retorna 0. */
     @Override
     public BigDecimal processarMes() {
         if (consultarSaldoDisponivel().compareTo(TARIFA_MENSAL) < 0) {

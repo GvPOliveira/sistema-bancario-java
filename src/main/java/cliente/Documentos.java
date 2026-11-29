@@ -49,7 +49,6 @@ final class Documentos {
         return doc;
     }
 
-    // Acrescenta os dois dígitos verificadores
     private static String completar(String base, int[] p1, int[] p2) {
         String c = base + calcularDigito(base, p1);
         return c + calcularDigito(c, p2);

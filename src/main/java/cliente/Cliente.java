@@ -17,10 +17,7 @@ public abstract class Cliente {
         this.scoreCredito = scoreCredito;
     }
 
-    /**
-     * Valida o documento do cliente (CPF ou CNPJ, conforme a subclasse).
-     * Lanca excecao se o documento for invalido.
-     */
+
     public abstract void validarDocumento();
 
     private void validarRenda(BigDecimal renda) {

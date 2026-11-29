@@ -15,13 +15,11 @@ public abstract class Conta implements ProcessavelMensalmente {
         this.titular = titular;
     }
 
-    /** Lanca excecao se o valor for invalido. */
     public void depositar(BigDecimal valor) {
         validarValor(valor);
         saldo = saldo.add(valor);
     }
 
-    /** Lanca excecao se o valor for invalido ou maior que o saldo disponivel. */
     public void sacar(BigDecimal valor) {
         validarValor(valor);
         if (valor.compareTo(consultarSaldoDisponivel()) > 0) {
@@ -30,12 +28,10 @@ public abstract class Conta implements ProcessavelMensalmente {
         saldo = saldo.subtract(valor);
     }
 
-    /** A ContaCorrente sobrescreve para somar o cheque especial. */
     public BigDecimal consultarSaldoDisponivel() {
         return saldo;
     }
 
-    /** Usa sacar e depositar. */
     public void transferir(Conta destino, BigDecimal valor) {
         if (destino == null) {
             throw new IllegalArgumentException("Conta de destino nao informada");
@@ -44,7 +40,6 @@ public abstract class Conta implements ProcessavelMensalmente {
             throw new IllegalArgumentException("Nao e possivel transferir para a mesma conta");
         }
         validarValor(valor);
-        // sacar falha antes de qualquer alteracao; depositar nao falha com valor ja validado
         sacar(valor);
         destino.depositar(valor);
     }
@@ -55,10 +50,7 @@ public abstract class Conta implements ProcessavelMensalmente {
         }
     }
 
-    /**
-     * Soma o valor ao saldo sem passar pelas regras de saque. Use valor
-     * negativo para debitar (ex.: tarifa). So as subclasses enxergam.
-     */
+
     protected void ajustarSaldo(BigDecimal valor) {
         saldo = saldo.add(valor);
     }

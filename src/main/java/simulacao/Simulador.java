@@ -14,13 +14,7 @@ import cliente.Cliente;
 import cliente.GeradorDeClientes;
 import conta.Conta;
 
-/**
- * Avanca os meses do banco: a cada mes recebe clientes novos (opcional),
- * chama processarMes() em tudo que e ProcessavelMensalmente e guarda o resultado.
- *
- * So conhece a interface ProcessavelMensalmente: nao sabe se o item e uma
- * conta corrente, uma poupanca ou um emprestimo.
- */
+
 public class Simulador {
     private static final int PERCENTUAL_PESSOA_FISICA = 80;
     private static final int DEPOSITO_MINIMO_PERCENTUAL = 10;
@@ -33,19 +27,12 @@ public class Simulador {
     private final Random random = new Random();
     private final List<ResultadoMensal> historico = new ArrayList<>();
 
-    /**
-     * Simulador que so processa os itens, sem gerar clientes. 
-     *
-     * @param fonte consultada no inicio de cada mes, para incluir o que foi aberto no meio do caminho
-     */
+
     public Simulador(Supplier<List<ProcessavelMensalmente>> fonte) {
         this(fonte, null, 0);
     }
 
-    /**
-     * Antes de processar cada mes, gera clientes novos, cadastra
-     * no banco e abre uma conta para cada um numa agencia sorteada.
-     */
+
     public Simulador(Supplier<List<ProcessavelMensalmente>> fonte, Banco banco, int clientesNovosPorMes) {
         if (fonte == null) {
             throw new IllegalArgumentException("Fonte dos itens nao informada");
@@ -61,7 +48,6 @@ public class Simulador {
         this.clientesNovosPorMes = clientesNovosPorMes;
     }
 
-    /** Roda a quantidade de meses pedida e devolve so os resultados desta rodada. */
     public List<ResultadoMensal> simular(int meses) {
         if (meses < 1) {
             throw new IllegalArgumentException("Quantidade de meses deve ser pelo menos 1");
@@ -73,11 +59,10 @@ public class Simulador {
         return Collections.unmodifiableList(rodada);
     }
 
-    /** Avanca um mes e devolve o resultado dele, que tambem entra no historico. */
     public ResultadoMensal avancarMes() {
         int clientesNovos = receberClientesNovos();
 
-        // Copia para o mes nao depender de alguem mexer na lista durante o processamento
+
         List<ProcessavelMensalmente> itens = List.copyOf(fonte.get());
         BigDecimal ganho = BigDecimal.ZERO;
         BigDecimal pago = BigDecimal.ZERO;
@@ -128,11 +113,10 @@ public class Simulador {
         BigDecimal deposito = cliente.getRendaMensal()
                 .multiply(BigDecimal.valueOf(percentual))
                 .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_EVEN);
-        // Renda zero e permitida no Cliente; nesse caso deposita o minimo
+
         return deposito.signum() > 0 ? deposito : new BigDecimal("0.01");
     }
 
-    /** Todos os meses ja simulados, do primeiro ao ultimo. Somente leitura. */
     public List<ResultadoMensal> getHistorico() {
         return Collections.unmodifiableList(historico);
     }
