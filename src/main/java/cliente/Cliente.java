@@ -9,6 +9,8 @@ public abstract class Cliente {
     private int scoreCredito;
 
     protected Cliente(String nome, String documento, BigDecimal rendaMensal, int scoreCredito) {
+        validarRenda(rendaMensal);
+        validarScore(scoreCredito);
         this.nome = nome;
         this.documento = documento;
         this.rendaMensal = rendaMensal;
@@ -21,7 +23,17 @@ public abstract class Cliente {
      */
     public abstract void validarDocumento();
 
+    private void validarRenda(BigDecimal renda) {
+        if (renda == null || renda.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Renda mensal nao pode ser nula nem negativa");
+        }
+    }
 
+    private void validarScore(int score) {
+        if (score < 0 || score > 1000) {
+            throw new IllegalArgumentException("Score de credito deve estar entre 0 e 1000");
+        }
+    }
 
     public String getNome() {
         return nome;
@@ -36,6 +48,7 @@ public abstract class Cliente {
     }
 
     public void setRendaMensal(BigDecimal rendaMensal) {
+        validarRenda(rendaMensal);
         this.rendaMensal = rendaMensal;
     }
 
@@ -44,6 +57,7 @@ public abstract class Cliente {
     }
 
     public void setScoreCredito(int scoreCredito) {
+        validarScore(scoreCredito);
         this.scoreCredito = scoreCredito;
     }
 }

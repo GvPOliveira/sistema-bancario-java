@@ -10,12 +10,12 @@ final class Documentos {
 
     private Documentos() {}
 
-    static boolean cpfValido(String doc) {
-        return valido(doc, PESOS_CPF_1, PESOS_CPF_2);
+    static boolean ehCpfValido(String doc) {
+        return ehValido(doc, PESOS_CPF_1, PESOS_CPF_2);
     }
 
-    static boolean cnpjValido(String doc) {
-        return valido(doc, PESOS_CNPJ_1, PESOS_CNPJ_2);
+    static boolean ehCnpjValido(String doc) {
+        return ehValido(doc, PESOS_CNPJ_1, PESOS_CNPJ_2);
     }
 
     static String gerarCpf(Random r) {
@@ -26,12 +26,12 @@ final class Documentos {
         return gerar(PESOS_CNPJ_1, PESOS_CNPJ_2, r);
     }
 
-    private static boolean valido(String doc, int[] p1, int[] p2) {
+    private static boolean ehValido(String doc, int[] p1, int[] p2) {
         String d = doc.replaceAll("\\D", "");
         if (d.length() != p1.length + 2 || d.chars().distinct().count() == 1) {
             return false;
         }
-        return d.equals(completa(d.substring(0, p1.length), p1, p2));
+        return d.equals(completar(d.substring(0, p1.length), p1, p2));
     }
 
     private static String gerar(int[] p1, int[] p2, Random r) {
@@ -41,18 +41,18 @@ final class Documentos {
             for (int i = 0; i < p1.length; i++) {
                 base += r.nextInt(10);
             }
-            doc = completa(base, p1, p2);
+            doc = completar(base, p1, p2);
         } while (doc.chars().distinct().count() == 1);
         return doc;
     }
 
     // Acrescenta os dois dígitos verificadores
-    private static String completa(String base, int[] p1, int[] p2) {
-        String c = base + digito(base, p1);
-        return c + digito(c, p2);
+    private static String completar(String base, int[] p1, int[] p2) {
+        String c = base + calcularDigito(base, p1);
+        return c + calcularDigito(c, p2);
     }
 
-    private static int digito(String s, int[] pesos) {
+    private static int calcularDigito(String s, int[] pesos) {
         int soma = 0;
         for (int i = 0; i < pesos.length; i++) {
             soma += (s.charAt(i) - '0') * pesos[i];

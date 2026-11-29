@@ -51,12 +51,19 @@ public class MenuClientes {
             Cliente cliente = juridica
                     ? new PessoaJuridica(nome, documento, renda, score)
                     : new PessoaFisica(nome, documento, renda, score);
-            cliente.validarDocumento();
             clientes.add(cliente);
-            System.out.println("Cliente cadastrado.");
+            System.out.println("\n>>> Cliente cadastrado com sucesso.");
+        } catch (NumberFormatException e) {
+            System.out.println("\n>>> Cliente NÃO cadastrado: renda e score devem ser números (ex.: 3500.00 e 700)");
         } catch (IllegalArgumentException e) {
-            System.out.println("Erro: " + e.getMessage());
+            System.out.println("\n>>> Cliente NÃO cadastrado: " + e.getMessage());
         }
+        aguardarEnter();
+    }
+
+    private void aguardarEnter() {
+        System.out.print("Pressione Enter para continuar...");
+        scanner.nextLine();
     }
 
     private void listar() {

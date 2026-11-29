@@ -26,11 +26,11 @@ Todo o código fica em `src/main/java`, dividido em pacotes:
 | Pacote | O que tem | Situação |
 |---|---|---|
 | `banco` | `Banco`, `Agencia` | esqueleto pronto |
-| `cliente` | `Cliente` (abstrata), `PessoaFisica`, `PessoaJuridica` | só `Cliente` existe |
+| `cliente` | `Cliente` (abstrata), `PessoaFisica`, `PessoaJuridica`, `Documentos` (CPF e CNPJ), `GeradorDeClientes` | pronto |
 | `conta` | `Conta` (abstrata), `ContaCorrente`, `ContaPoupanca` | só `Conta` existe |
 | `emprestimo` | empréstimos | a criar |
 | `simulacao` | `ProcessavelMensalmente`, simulador que gera clientes e avança os meses | só a interface existe |
-| `app` | `Main` e os menus do console | só o `Main` existe |
+| `app` | `Main` (menu principal) e os menus de cada módulo | menu principal e `MenuClientes` prontos |
 
 O pacote `emprestimo` ainda não aparece no repositório porque o Git não versiona pasta vazia. Ele nasce quando a primeira classe for criada.
 
