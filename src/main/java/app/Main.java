@@ -13,6 +13,7 @@ public class Main {
         MenuClientes menuClientes = new MenuClientes(scanner, banco);
         MenuContas menuContas = new MenuContas(scanner, banco);
         MenuEmprestimos menuEmprestimos = new MenuEmprestimos(scanner, banco);
+        MenuSimulacao menuSimulacao = new MenuSimulacao(scanner, banco);
 
         System.out.println("Bem-vindo ao " + banco.getNome());
 
@@ -29,20 +30,15 @@ public class Main {
 
             switch (opcao) {
                 case 1 -> menuClientes.exibir();
-                // Quem implementar a sua parte troca o emBreve() pela chamada do próprio menu
                 case 2 -> menuContas.exibir();
                 case 3 -> menuEmprestimos.exibir();
-                case 4 -> emBreve("Simulação mensal");
+                case 4 -> menuSimulacao.exibir();
                 case 0 -> System.out.println("Até logo!");
                 default -> System.out.println("Opção inválida");
             }
         } while (opcao != 0);
 
         scanner.close();
-    }
-
-    private static void emBreve(String modulo) {
-        System.out.println(modulo + ": em desenvolvimento.");
     }
 
     private static int lerInteiro(Scanner scanner) {
