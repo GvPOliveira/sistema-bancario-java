@@ -30,19 +30,29 @@ public class MenuEmprestimos {
             System.out.print("Opção: ");
             opcao = lerInteiro();
 
-            try {
-                switch (opcao) {
-                    case 1 -> pedirEmprestimo();
-                    case 2 -> listarDoCliente();
-                    case 0 -> System.out.println("Voltando...");
-                    default -> System.out.println("Opção inválida");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("\n>>> Informe um número válido (ex.: 5000.00)");
-            } catch (IllegalArgumentException e) {
-                System.out.println("\n>>> " + e.getMessage());
+            switch (opcao) {
+                case 1 -> executar(this::pedirEmprestimo);
+                case 2 -> executar(this::listarDoCliente);
+                case 0 -> System.out.println("Voltando...");
+                default -> System.out.println("Opção inválida");
             }
         } while (opcao != 0);
+    }
+
+    private void executar(Runnable acao) {
+        try {
+            acao.run();
+        } catch (NumberFormatException e) {
+            System.out.println("\n>>> Informe um número válido (ex.: 5000.00)");
+        } catch (IllegalArgumentException e) {
+            System.out.println("\n>>> " + e.getMessage());
+        }
+        aguardarEnter();
+    }
+
+    private void aguardarEnter() {
+        System.out.print("Pressione Enter para continuar...");
+        scanner.nextLine();
     }
 
     private void pedirEmprestimo() {
@@ -52,8 +62,7 @@ public class MenuEmprestimos {
         System.out.print("Número de parcelas: ");
         int parcelas = Integer.parseInt(scanner.nextLine().trim());
 
-        Emprestimo emprestimo = new Emprestimo(conta, valor, parcelas);
-        banco.adicionarEmprestimo(emprestimo);
+        Emprestimo emprestimo = banco.concederEmprestimo(conta, valor, parcelas);
         System.out.println("\n>>> Empréstimo aprovado! Parcela: " + emprestimo.getValorParcela()
                 + " | Saldo da conta: " + conta.getSaldo());
     }
@@ -74,7 +83,7 @@ public class MenuEmprestimos {
             System.out.println("Esse cliente não tem empréstimos.");
         }
         for (Emprestimo e : emprestimos) {
-            String situacao = e.isInadimplente() ? "inadimplente" : e.estaQuitado() ? "quitado" : "em dia";
+            String situacao = e.estaInadimplente() ? "inadimplente" : e.estaQuitado() ? "quitado" : "em dia";
             System.out.println("Valor: " + e.getValor()
                     + " | parcela: " + e.getValorParcela()
                     + " | pagas: " + e.getParcelasPagas() + "/" + e.getParcelas()
