@@ -1,13 +1,17 @@
 package app;
 
-import banco.Banco;
 import java.util.Scanner;
+
+import banco.Agencia;
+import banco.Banco;
 
 public class Main {
     public static void main(String[] args) {
         Banco banco = new Banco("Banco POO");
+        banco.adicionarAgencia(new Agencia(1));
         Scanner scanner = new Scanner(System.in);
         MenuClientes menuClientes = new MenuClientes(scanner, banco);
+        MenuContas menuContas = new MenuContas(scanner, banco);
 
         System.out.println("Bem-vindo ao " + banco.getNome());
 
@@ -25,7 +29,7 @@ public class Main {
             switch (opcao) {
                 case 1 -> menuClientes.exibir();
                 // Quem implementar a sua parte troca o emBreve() pela chamada do próprio menu
-                case 2 -> emBreve("Contas");
+                case 2 -> menuContas.exibir();
                 case 3 -> emBreve("Empréstimos");
                 case 4 -> emBreve("Simulação mensal");
                 case 0 -> System.out.println("Até logo!");

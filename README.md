@@ -25,12 +25,12 @@ Todo o código fica em `src/main/java`, dividido em pacotes:
 
 | Pacote | O que tem | Situação |
 |---|---|---|
-| `banco` | `Banco`, `Agencia` | esqueleto pronto |
+| `banco` | `Banco`, `Agencia` | abertura e busca de contas prontas; falta a integração com o Simulador |
 | `cliente` | `Cliente` (abstrata), `PessoaFisica`, `PessoaJuridica`, `Documentos` (CPF e CNPJ), `GeradorDeClientes` | pronto |
-| `conta` | `Conta` (abstrata), `ContaCorrente`, `ContaPoupanca` | só `Conta` existe |
+| `conta` | `Conta` (abstrata), `ContaCorrente`, `ContaPoupanca` | pronto |
 | `emprestimo` | empréstimos | a criar |
 | `simulacao` | `ProcessavelMensalmente`, simulador que gera clientes e avança os meses | só a interface existe |
-| `app` | `Main` (menu principal) e os menus de cada módulo | menu principal e `MenuClientes` prontos |
+| `app` | `Main` (menu principal) e os menus de cada módulo | menu principal, `MenuClientes` e `MenuContas` prontos |
 
 O pacote `emprestimo` ainda não aparece no repositório porque o Git não versiona pasta vazia. Ele nasce quando a primeira classe for criada.
 
@@ -50,7 +50,9 @@ A base tem só estrutura e contratos, sem regra de negócio. Cada integrante imp
 ### `Banco` e `Agencia`
 
 - O `Banco` guarda as agências e os clientes, e a `Agencia` guarda as contas. Todo menu recebe o mesmo `banco` pelo construtor, então quem fizer Contas ou Empréstimos encontra os clientes cadastrados em `banco.getClientes()`.
-- `getAgencias()`, `getClientes()` e `getContas()` devolvem listas **somente leitura**: dá para percorrer, mas um `add` ou `clear` lança exceção. Para incluir algo, use o método da própria classe (`adicionarAgencia` e `adicionarCliente` no `Banco` e, em breve, `abrirConta` na `Agencia`, que também gera o número da conta).
+- `getAgencias()`, `getClientes()` e `getContas()` devolvem listas **somente leitura**: dá para percorrer, mas um `add` ou `clear` lança exceção. Para incluir algo, use o método da própria classe (`adicionarAgencia` e `adicionarCliente` no `Banco`, `abrirContaCorrente` e `abrirContaPoupanca` na `Agencia`).
+- A `Agencia` gera o número da conta: número da agência × 10000 + sequência (a 1ª conta da agência 1 é `10001`). Para achar contas, use `buscarConta(numero)`, que devolve `Optional<Conta>`, e `buscarContasDoCliente(cliente)`.
+- O `Main` cria a agência `1` ao iniciar.
 
 ### `Conta` (abstrata)
 
@@ -60,7 +62,22 @@ A base tem só estrutura e contratos, sem regra de negócio. Cada integrante imp
 - O `saldo` não tem setter. Se uma subclasse precisar mexer nele fora das regras de saque (cobrar tarifa, creditar rendimento), usa o método protegido `ajustarSaldo(valor)`, com valor negativo para debitar.
 - `processarMes()` fica para cada subclasse.
 
-Hoje `depositar`, `sacar` e `transferir` lançam `UnsupportedOperationException`. Isso é de propósito: quer dizer "ainda não implementado". Quem for implementar apaga essa linha e escreve a regra no lugar.
+Exceções que quem usa uma conta precisa tratar (o Empréstimo, por exemplo, usa a segunda para detectar calote):
+
+| Situação | Exceção |
+|---|---|
+| Valor nulo, zero ou negativo; transferência para a mesma conta | `IllegalArgumentException` |
+| Saldo disponível insuficiente | `IllegalStateException` |
+
+A `transferir` só deposita no destino depois que o saque na origem deu certo, então uma falha não altera nenhuma das duas contas.
+
+### `ContaCorrente` e `ContaPoupanca`
+
+| | `ContaCorrente` | `ContaPoupanca` |
+|---|---|---|
+| Saldo disponível | saldo + cheque especial (padrão R$ 1.000) | só o saldo |
+| No `processarMes()` | cobra tarifa de R$ 15, só se o saldo disponível cobrir | rende 0,5% sobre saldo positivo |
+| Retorno | `15` (ou `0` se não cobrou) | o rendimento com sinal negativo (ou `0`) |
 
 ### `ProcessavelMensalmente`
 
