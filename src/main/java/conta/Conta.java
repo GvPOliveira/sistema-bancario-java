@@ -1,9 +1,9 @@
 package conta;
 
+import java.math.BigDecimal;
+
 import cliente.Cliente;
 import simulacao.ProcessavelMensalmente;
-
-import java.math.BigDecimal;
 
 public abstract class Conta implements ProcessavelMensalmente {
     private final int numero;
@@ -17,12 +17,17 @@ public abstract class Conta implements ProcessavelMensalmente {
 
     /** Lanca excecao se o valor for invalido. */
     public void depositar(BigDecimal valor) {
-        throw new UnsupportedOperationException("depositar ainda nao implementado");
+        validarValor(valor);
+        saldo = saldo.add(valor);
     }
 
     /** Lanca excecao se o valor for invalido ou maior que o saldo disponivel. */
     public void sacar(BigDecimal valor) {
-        throw new UnsupportedOperationException("sacar ainda nao implementado");
+        validarValor(valor);
+        if (valor.compareTo(consultarSaldoDisponivel()) > 0) {
+            throw new IllegalStateException("Saldo insuficiente");
+        }
+        saldo = saldo.subtract(valor);
     }
 
     /** A ContaCorrente sobrescreve para somar o cheque especial. */
@@ -30,9 +35,24 @@ public abstract class Conta implements ProcessavelMensalmente {
         return saldo;
     }
 
-    /** Deve usar sacar e depositar. */
+    /** Usa sacar e depositar. */
     public void transferir(Conta destino, BigDecimal valor) {
-        throw new UnsupportedOperationException("transferir ainda nao implementado");
+        if (destino == null) {
+            throw new IllegalArgumentException("Conta de destino nao informada");
+        }
+        if (destino == this) {
+            throw new IllegalArgumentException("Nao e possivel transferir para a mesma conta");
+        }
+        validarValor(valor);
+        // sacar falha antes de qualquer alteracao; depositar nao falha com valor ja validado
+        sacar(valor);
+        destino.depositar(valor);
+    }
+
+    private void validarValor(BigDecimal valor) {
+        if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Valor deve ser maior que zero");
+        }
     }
 
     /**
