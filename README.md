@@ -26,11 +26,11 @@ Todo o código fica em `src/main/java`, dividido em pacotes:
 | Pacote | O que tem | Situação |
 |---|---|---|
 | `banco` | `Banco`, `Agencia` | esqueleto pronto |
-| `cliente` | `Cliente` (abstrata), `PessoaFisica`, `PessoaJuridica` | só `Cliente` existe |
+| `cliente` | `Cliente` (abstrata), `PessoaFisica`, `PessoaJuridica`, `Documentos` (CPF e CNPJ), `GeradorDeClientes` | pronto |
 | `conta` | `Conta` (abstrata), `ContaCorrente`, `ContaPoupanca` | só `Conta` existe |
 | `emprestimo` | empréstimos | a criar |
 | `simulacao` | `ProcessavelMensalmente`, simulador que gera clientes e avança os meses | só a interface existe |
-| `app` | `Main` e os menus do console | só o `Main` existe |
+| `app` | `Main` (menu principal) e os menus de cada módulo | menu principal e `MenuClientes` prontos |
 
 O pacote `emprestimo` ainda não aparece no repositório porque o Git não versiona pasta vazia. Ele nasce quando a primeira classe for criada.
 
@@ -49,8 +49,8 @@ A base tem só estrutura e contratos, sem regra de negócio. Cada integrante imp
 
 ### `Banco` e `Agencia`
 
-- O `Banco` guarda as agências, e a `Agencia` guarda as contas.
-- `getAgencias()` e `getContas()` devolvem listas **somente leitura**: dá para percorrer, mas um `add` ou `clear` lança exceção. Para incluir algo, use o método da própria classe (`adicionarAgencia` no `Banco` e, em breve, `abrirConta` na `Agencia`, que também gera o número da conta).
+- O `Banco` guarda as agências e os clientes, e a `Agencia` guarda as contas. Todo menu recebe o mesmo `banco` pelo construtor, então quem fizer Contas ou Empréstimos encontra os clientes cadastrados em `banco.getClientes()`.
+- `getAgencias()`, `getClientes()` e `getContas()` devolvem listas **somente leitura**: dá para percorrer, mas um `add` ou `clear` lança exceção. Para incluir algo, use o método da própria classe (`adicionarAgencia` e `adicionarCliente` no `Banco` e, em breve, `abrirConta` na `Agencia`, que também gera o número da conta).
 
 ### `Conta` (abstrata)
 
