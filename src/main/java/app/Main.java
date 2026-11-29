@@ -7,7 +7,7 @@ public class Main {
     public static void main(String[] args) {
         Banco banco = new Banco("Banco POO");
         Scanner scanner = new Scanner(System.in);
-        MenuClientes menuClientes = new MenuClientes(scanner);
+        MenuClientes menuClientes = new MenuClientes(scanner, banco);
 
         System.out.println("Bem-vindo ao " + banco.getNome());
 

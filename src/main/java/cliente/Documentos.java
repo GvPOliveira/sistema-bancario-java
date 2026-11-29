@@ -27,6 +27,9 @@ final class Documentos {
     }
 
     private static boolean ehValido(String doc, int[] p1, int[] p2) {
+        if (doc == null) {
+            return false;
+        }
         String d = doc.replaceAll("\\D", "");
         if (d.length() != p1.length + 2 || d.chars().distinct().count() == 1) {
             return false;

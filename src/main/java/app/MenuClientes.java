@@ -1,19 +1,19 @@
 package app;
 
+import banco.Banco;
 import cliente.Cliente;
 import cliente.PessoaFisica;
 import cliente.PessoaJuridica;
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class MenuClientes {
     private final Scanner scanner;
-    private final List<Cliente> clientes = new ArrayList<>();
+    private final Banco banco;
 
-    public MenuClientes(Scanner scanner) {
+    public MenuClientes(Scanner scanner, Banco banco) {
         this.scanner = scanner;
+        this.banco = banco;
     }
 
     public void exibir() {
@@ -51,7 +51,7 @@ public class MenuClientes {
             Cliente cliente = juridica
                     ? new PessoaJuridica(nome, documento, renda, score)
                     : new PessoaFisica(nome, documento, renda, score);
-            clientes.add(cliente);
+            banco.adicionarCliente(cliente);
             System.out.println("\n>>> Cliente cadastrado com sucesso.");
         } catch (NumberFormatException e) {
             System.out.println("\n>>> Cliente NÃO cadastrado: renda e score devem ser números (ex.: 3500.00 e 700)");
@@ -67,11 +67,11 @@ public class MenuClientes {
     }
 
     private void listar() {
-        if (clientes.isEmpty()) {
+        if (banco.getClientes().isEmpty()) {
             System.out.println("Nenhum cliente cadastrado.");
             return;
         }
-        for (Cliente c : clientes) {
+        for (Cliente c : banco.getClientes()) {
             System.out.println(c.getNome() + " | " + c.getDocumento()
                     + " | renda: " + c.getRendaMensal()
                     + " | score: " + c.getScoreCredito());

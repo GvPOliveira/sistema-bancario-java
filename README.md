@@ -49,8 +49,8 @@ A base tem só estrutura e contratos, sem regra de negócio. Cada integrante imp
 
 ### `Banco` e `Agencia`
 
-- O `Banco` guarda as agências, e a `Agencia` guarda as contas.
-- `getAgencias()` e `getContas()` devolvem listas **somente leitura**: dá para percorrer, mas um `add` ou `clear` lança exceção. Para incluir algo, use o método da própria classe (`adicionarAgencia` no `Banco` e, em breve, `abrirConta` na `Agencia`, que também gera o número da conta).
+- O `Banco` guarda as agências e os clientes, e a `Agencia` guarda as contas. Todo menu recebe o mesmo `banco` pelo construtor, então quem fizer Contas ou Empréstimos encontra os clientes cadastrados em `banco.getClientes()`.
+- `getAgencias()`, `getClientes()` e `getContas()` devolvem listas **somente leitura**: dá para percorrer, mas um `add` ou `clear` lança exceção. Para incluir algo, use o método da própria classe (`adicionarAgencia` e `adicionarCliente` no `Banco` e, em breve, `abrirConta` na `Agencia`, que também gera o número da conta).
 
 ### `Conta` (abstrata)
 
