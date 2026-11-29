@@ -29,8 +29,8 @@ Todo o código fica em `src/main/java`, dividido em pacotes:
 | `cliente` | `Cliente` (abstrata), `PessoaFisica`, `PessoaJuridica`, `Documentos` (CPF e CNPJ), `GeradorDeClientes` | pronto |
 | `conta` | `Conta` (abstrata), `ContaCorrente`, `ContaPoupanca` | pronto |
 | `emprestimo` | empréstimos | a criar |
-| `simulacao` | `ProcessavelMensalmente`, simulador que gera clientes e avança os meses | só a interface existe |
-| `app` | `Main` (menu principal) e os menus de cada módulo | menu principal, `MenuClientes` e `MenuContas` prontos |
+| `simulacao` | `ProcessavelMensalmente`, `Simulador`, `ResultadoMensal` | pronto |
+| `app` | `Main` (menu principal) e os menus de cada módulo | menu principal, `MenuClientes`, `MenuContas`, `MenuEmprestimos` e `MenuSimulacao` prontos |
 
 O pacote `emprestimo` ainda não aparece no repositório porque o Git não versiona pasta vazia. Ele nasce quando a primeira classe for criada.
 
@@ -93,6 +93,14 @@ A `transferir` só deposita no destino depois que o saque na origem deu certo, e
 | Nada mudou | `0` |
 
 Positivo é dinheiro que o banco ganhou, negativo é dinheiro que o banco pagou. O Simulador soma os retornos e tem o resultado do mês.
+
+### `Simulador` e `ResultadoMensal`
+
+- O `Simulador` recebe um `Supplier<List<ProcessavelMensalmente>>`, consultado no começo de cada mês. Assim, as contas e os empréstimos abertos no meio da simulação também são processados. Ele não conhece `ContaCorrente`, `ContaPoupanca` nem `Emprestimo`, só a interface.
+- Com o construtor que recebe o `Banco`, cada mês começa com clientes novos: o `GeradorDeClientes` cria o cliente (80% pessoa física), o banco o cadastra e uma agência sorteada abre uma conta corrente ou poupança com depósito inicial de 10% a 50% da renda.
+- Depois chama `processarMes()` em todos os itens e guarda um `ResultadoMensal` no histórico: `totalGanho` (soma dos retornos positivos), `totalPago` (soma dos negativos em valor absoluto, calotes incluídos) e `getLucro()` (ganho − pago).
+- Para testar sem o banco, use o construtor que recebe só a fonte, com uma classe falsa que devolve um valor fixo.
+- O `MenuSimulacao` monta a lista juntando as contas de todas as agências e os empréstimos do banco. Quando o `Banco` ganhar um método próprio para isso, basta trocar `this::listarProcessaveis` por ele.
 
 ## Regras do projeto
 
